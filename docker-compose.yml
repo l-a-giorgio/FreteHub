@@ -1,0 +1,22 @@
+name: fretehub
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: fretehub
+      POSTGRES_USER: fretehub
+      POSTGRES_PASSWORD: fretehub_dev
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+# api health check
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fretehub -d fretehub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+ # manter dados
+volumes:
+  postgres-data:
