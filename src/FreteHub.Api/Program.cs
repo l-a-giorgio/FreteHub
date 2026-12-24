@@ -1,5 +1,7 @@
 using FreteHub.Api.Erros;
 using FreteHub.Api.Observabilidade;
+using FreteHub.Api.Autenticacao;
+using FreteHub.Api.Token.EmitirToken;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -13,8 +15,12 @@ builder.Services.AddProblemDetails(options =>
         contexto.ProblemDetails.Extensions.Remove("traceId");
         contexto.ProblemDetails.Extensions["correlationId"] = contexto.HttpContext.TraceIdentifier;
     });
+
 builder.Services.AddExceptionHandler<ErroGlobal>();
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = true);
+builder.Services.Configure<Autenticacao>(builder.Configuration.GetSection(Autenticacao.Secao));
+builder.Services.AddMediator(options => options.ServiceLifetime = ServiceLifetime.Scoped);
+
 
 var connectionString = builder.Configuration.GetConnectionString("FreteHub")
     ?? throw new InvalidOperationException("Connection string não encontrada ");
@@ -31,5 +37,6 @@ app.UseExceptionHandler();
 app.UseStatusCodePages();
 
 app.MapHealthChecks("/health");
+app.MapEmitirToken();
 
 app.Run();

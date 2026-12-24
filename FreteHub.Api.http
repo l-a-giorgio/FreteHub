@@ -1,0 +1,13 @@
+@host = https://localhost:7194
+
+### 200
+POST {{host}}/auth/token
+Content-Type: application/json
+
+{ "login": "operador1", "senha": "teste123" }
+
+### 401
+POST {{host}}/auth/token
+Content-Type: application/json
+
+{ "login": "operador1", "senha": "123" }

@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Diagnostics;
+﻿using FreteHub.Api.Token;
+using FreteHub.Api.Token.EmitirToken;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FreteHub.Api.Erros;
@@ -18,7 +20,13 @@ public sealed class ErroGlobal(
             {
                 Status = erro.StatusCode,
                 Title = "Requisição inválida",
-                Detail = "O corpo ou os parâmetros da requisição inválidos"
+                Detail = "Corpo e/ou parâmetros da requisição inválido(s)"
+            },
+            CredenciaisInvalidasException erro => new ProblemDetails
+            {
+                Status = StatusCodes.Status401Unauthorized,
+                Title = "Erro de autenticação - Não permitido",
+                Detail = erro.Message
             },
             _ => new ProblemDetails
             {

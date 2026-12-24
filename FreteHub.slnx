@@ -1,6 +1,7 @@
 <Solution>
   <Folder Name="/Itens de Solução/">
     <File Path="docker-compose.yml" />
+    <File Path="FreteHub.Api.http" />
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/FreteHub.Api/FreteHub.Api.csproj" />
