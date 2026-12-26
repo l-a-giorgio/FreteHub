@@ -1,7 +1,8 @@
-﻿using FreteHub.Api.Token;
-using FreteHub.Api.Token.EmitirToken;
+﻿using FreteHub.Api.Features.Token;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
+using FluentValidation;
 
 namespace FreteHub.Api.Erros;
 
@@ -21,6 +22,12 @@ public sealed class ErroGlobal(
                 Status = erro.StatusCode,
                 Title = "Requisição inválida",
                 Detail = "Corpo e/ou parâmetros da requisição inválido(s)"
+            },
+            ValidationException erro => new HttpValidationProblemDetails(GroupErrors(erro))
+            { 
+                Status = StatusCodes.Status400BadRequest,
+                Title = "Requisição inválida",
+                Detail = "Um ou mais campos inválidos."
             },
             CredenciaisInvalidasException erro => new ProblemDetails
             {
@@ -48,4 +55,9 @@ public sealed class ErroGlobal(
             Exception = exception
         });
     }
+
+    private static Dictionary<string, string[]> GroupErrors(ValidationException erro) =>
+    erro.Errors
+        .GroupBy(f => JsonNamingPolicy.CamelCase.ConvertName(f.PropertyName))
+        .ToDictionary(grupo => grupo.Key, grupo => grupo.Select(f => f.ErrorMessage).ToArray());
 }

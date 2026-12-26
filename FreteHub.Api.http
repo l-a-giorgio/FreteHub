@@ -1,4 +1,33 @@
 @host = https://localhost:7194
+@tokenOperador = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJmcmV0ZWh1Yi1hcGkiLCJpc3MiOiJmcmV0ZWh1YiIsImV4cCI6MTc5ODI1MTgwNCwiaWF0IjoxNzk4MjQ4MjA0LCJuYmYiOjE3OTgyNDgyMDQsInN1YiI6Im9wZXJhZG9yMSIsInJvbGUiOiJvcGVyYWRvciIsIm9yZ2FuaXphY2FvX2lkIjoiYzAwMDAwMDAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAxIn0.yS1WYIwdSrgrDRfjdWIbrHeem0SuL7Jcen4gnkNCIF8
+@tokenEmbarcador = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhdWQiOiJmcmV0ZWh1Yi1hcGkiLCJpc3MiOiJmcmV0ZWh1YiIsImV4cCI6MTc5ODI1MTg1NiwiaWF0IjoxNzk4MjQ4MjU2LCJuYmYiOjE3OTgyNDgyNTYsInN1YiI6ImVtYmFyY2Fkb3IxIiwicm9sZSI6ImVtYmFyY2Fkb3IiLCJvcmdhbml6YWNhb19pZCI6ImIwMDAwMDAwLTAwMDAtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMSJ9.DoDpl6craOnS9BHw1mmTNBoS_rkvkEb4Oy2EsBpGJNY
+
+### Login do operador
+POST {{host}}/auth/token
+Content-Type: application/json
+
+{ "login": "operador1", "senha": "teste123" }
+
+### Login do embarcador
+POST {{host}}/auth/token
+Content-Type: application/json
+
+{ "login": "embarcador1", "senha": "teste123" }
+
+### Sem token
+GET {{host}}/teste/logado
+
+### Token do embarcador
+GET {{host}}/teste/logado
+Authorization: Bearer {{tokenEmbarcador}}
+
+### Embarcador/operador
+GET {{host}}/teste/operador
+Authorization: Bearer {{tokenEmbarcador}}
+
+### Operador/operador
+GET {{host}}/teste/operador
+Authorization: Bearer {{tokenOperador}}
 
 ### 200
 POST {{host}}/auth/token
@@ -11,3 +40,20 @@ POST {{host}}/auth/token
 Content-Type: application/json
 
 { "login": "operador1", "senha": "123" }
+
+### 401
+GET {{host}}/teste/logado
+
+### 200 lista de claims
+GET {{host}}/teste/logado
+Authorization: ""
+
+### 200 operador1, 403 embarcador1
+GET {{host}}/teste/operador
+Authorization: ""
+
+### teste TokenValidator
+POST {{host}}/auth/token
+Content-Type: application/json
+
+{ "login": "", "senha": "" }

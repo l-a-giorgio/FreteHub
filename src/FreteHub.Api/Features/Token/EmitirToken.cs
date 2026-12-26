@@ -1,7 +1,6 @@
-﻿
-using Mediator;
+﻿using Mediator;
 
-namespace FreteHub.Api.Token.EmitirToken;
+namespace FreteHub.Api.Features.Token;
 
 public static class EmitirToken
 {
@@ -10,5 +9,5 @@ public static class EmitirToken
             EmitirTokenCommand command,
             ISender sender,
             CancellationToken cancellationToken) =>
-            Results.Ok(await sender.Send(command, cancellationToken)));
+            Results.Ok(await sender.Send(command, cancellationToken))).AllowAnonymous();
 }
